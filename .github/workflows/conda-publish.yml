@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Universidad Politécnica de Madrid (UPM) - CVAR-UPM
 # SPDX-License-Identifier: BSD-3-Clause
 
-name: Conda - publish Pages
+name: Publish Distribution Pages
 on:
   workflow_dispatch:
 permissions:
@@ -33,6 +33,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 ci/conda-distribution.py pages
+      - name: Restore native binaries from releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/binary-distribution.py pages
       - name: Generate website from README and channel contents
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}

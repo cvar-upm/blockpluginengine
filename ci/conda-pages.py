@@ -74,10 +74,33 @@ def channel(name, title, description):
     page(root / 'index.html', title, f'<h1>{esc(title)}</h1><p>{esc(description)}</p><h2>Channel URL</h2><pre>{esc(url)}</pre><p>Add to an existing RoboStack Jazzy workspace:</p><pre>{esc(command)}</pre><h2>Platforms</h2><ul>{"".join(rows)}</ul>')
 
 
+def native_binaries():
+    root = ROOT / 'binary'
+    root.mkdir(exist_ok=True)
+    distros = []
+    for ros in ('jazzy', 'lyrical'):
+        directory = root / ros
+        directory.mkdir(exist_ok=True)
+        links = []
+        for manifest_path in sorted(directory.rglob('manifest.json')):
+            folder = manifest_path.parent
+            metadata = json.loads(manifest_path.read_text())
+            label = str(folder.relative_to(directory))
+            entries = []
+            for filename, info in sorted(metadata['files'].items()):
+                entries.append(f'<tr><td>{esc(filename)}</td><td><a href="{esc(quote(filename))}">Download</a></td><td><a href="{esc(quote(filename))}.sha256">SHA-256</a></td></tr>')
+            page(folder / 'index.html', f'{ros} — {label}', f'<h1>{esc(ros)} — {esc(label)}</h1><p>Commit: <code>{esc(metadata["commit"])}</code></p><p><a href="manifest.json">Build manifest</a></p><table><thead><tr><th>Archive</th><th>File</th><th>Checksum</th></tr></thead><tbody>{"".join(entries)}</tbody></table>')
+            links.append(f'<li><a href="{esc(quote(label))}/">{esc(label)}</a></li>')
+        page(directory / 'index.html', f'Native binaries — {ros}', f'<h1>Native binaries — {ros}</h1>' + ('<ul>' + ''.join(links) + '</ul>' if links else '<p>No binaries published yet.</p>'))
+        distros.append(f'<li><a href="{ros}/">{ros}</a></li>')
+    page(root / 'index.html', 'Native ROS 2 binaries', '<h1>Native ROS 2 binaries</h1><p>Validated AMD64 and ARM64 installations for conventional ROS 2 environments.</p><ul>' + ''.join(distros) + '</ul>')
+
+
 if __name__ == '__main__':
+    native_binaries()
     channel('releases', 'Official releases', 'Published, validated BPE versions for ROS 2 Jazzy.')
     channel('latest', 'Latest development build', 'Most recent successfully validated development build from main; not an official release.')
-    downloads = '''<section class="downloads"><h2>Binary packages — ROS 2 Jazzy</h2><p>Native AMD64 and ARM64 builds, installable with Pixi or Conda.</p><p><a href="conda/jazzy/releases/">Official releases</a> · <a href="conda/jazzy/latest/">Latest development build</a></p></section>'''
+    downloads = '''<section class="downloads"><h2>Conda packages — ROS 2 Jazzy</h2><p>Native AMD64 and ARM64 builds, installable with Pixi or Conda.</p><p><a href="conda/jazzy/releases/">Official releases</a> · <a href="conda/jazzy/latest/">Latest development build</a></p><h2>Native ROS 2 binaries</h2><p><a href="binary/">Jazzy and Lyrical — AMD64 and ARM64</a></p></section>'''
     content = readme()
     # Keep the README heading first, then show download navigation prominently.
     end = content.find('</h1>')

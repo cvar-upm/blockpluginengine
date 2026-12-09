@@ -14,6 +14,9 @@
 [![Conda Latest](https://github.com/cvar-upm/blockpluginengine/actions/workflows/conda-latest.yml/badge.svg?branch=main)](https://github.com/cvar-upm/blockpluginengine/actions/workflows/conda-latest.yml?query=branch%3Amain)
 [![Conda packages](https://img.shields.io/badge/Conda-Jazzy_AMD64_%7C_ARM64-blue?logo=anaconda)](https://cvar-upm.github.io/blockpluginengine/)
 
+[![Native binaries](https://img.shields.io/badge/Native_ROS_2-Jazzy_%7C_Lyrical-blue)](https://cvar-upm.github.io/blockpluginengine/binary/)
+[![Binary build](https://github.com/cvar-upm/blockpluginengine/actions/workflows/artifacts.yml/badge.svg?branch=main)](https://github.com/cvar-upm/blockpluginengine/actions/workflows/artifacts.yml?query=branch%3Amain)
+
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-blue)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/cvar-upm/blockpluginengine)](https://github.com/cvar-upm/blockpluginengine/releases)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24528432.svg)](https://doi.org/10.5281/zenodo.24528432)
@@ -353,6 +356,8 @@ executable and YAML-defined runtime configurations. See the
 [`example instructions`](bpe_examples/README.md) for ROS topic commands.
 
 ## Further documentation
+
+Native ROS 2 binaries for Jazzy and Lyrical (AMD64 and ARM64): see [Installing BPE from native binaries](docs/installation_binary.md).
 
 Prebuilt Conda packages for ROS 2 Jazzy (AMD64 and ARM64): see [Installing BPE with Pixi](docs/installation_pixi.md) and the [BPE website](https://cvar-upm.github.io/blockpluginengine/).
 
